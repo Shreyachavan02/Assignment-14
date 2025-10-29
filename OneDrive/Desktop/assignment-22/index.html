@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Colorful Analog Clock</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #ea67ad;
+      margin: 0;
+    }
+    .clock {
+      width: 300px;
+      height: 300px;
+      border: 8px solid #fff;
+      border-radius: 50%;
+      position: relative;
+      background: #ad2960;
+      box-shadow: 0 0 20px #0008;
+    }
+    .hand {
+      position: absolute;
+      bottom: 50%;
+      left: 50%;
+      transform-origin: bottom;
+      border-radius: 4px;
+    }
+    .hour {
+      width: 8px;
+      height: 60px;
+      background: #151110;
+      z-index: 3;
+    }
+    .minute {
+      width: 4px;
+      height: 90px;
+      background: #14130d;
+      z-index: 2;
+    }
+    .second {
+      width: 2px;
+      height: 110px;
+      background: #120d10;
+      z-index: 1;
+    }
+    .center {
+      width: 18px;
+      height: 18px;
+      background: #f8f5f5;
+      border-radius: 50%;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 10;
+      border: 3px solid #232946;
+    }
+    .number {
+      position: absolute;
+      color: #f7c873;
+      font-size: 1.3em;
+      font-family: Arial, sans-serif;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      user-select: none;
+      font-weight: bold;
+      text-shadow: 1px 1px 2px #000a;
+    }
+  </style>
+</head>
+<body>
+  <div class="clock" id="clock">
+    <div class="hand hour" id="hour"></div>
+    <div class="hand minute" id="minute"></div>
+    <div class="hand second" id="second"></div>
+    <div class="center"></div>
+    <!-- Numbers will be added by JS -->
+  </div>
+  <script>
+    // Add numbers to the clock
+    const clock = document.getElementById('clock');
+    for (let n = 1; n <= 12; n++) {
+      const number = document.createElement('div');
+      number.className = 'number';
+      number.innerText = n;
+      const angle = (n - 3) * 30 * Math.PI / 180; // -3 to start at top
+      const radius = 120;
+      number.style.left = 150 + Math.cos(angle) * radius + 'px';
+      number.style.top = 150 + Math.sin(angle) * radius + 'px';
+      clock.appendChild(number);
+    }
+
+    function updateClock() {
+      const now = new Date();
+      const sec = now.getSeconds();
+      const min = now.getMinutes();
+      const hr = now.getHours();
+
+      const secDeg = sec * 6;
+      const minDeg = min * 6 + sec * 0.1;
+      const hrDeg = ((hr % 12) / 12) * 360 + min * 0.5;
+
+      document.getElementById('hour').style.transform = `translate(-50%, 0) rotate(${hrDeg}deg)`;
+      document.getElementById('minute').style.transform = `translate(-50%, 0) rotate(${minDeg}deg)`;
+      document.getElementById('second').style.transform = `translate(-50%, 0) rotate(${secDeg}deg)`;
+    }
+
+    setInterval(updateClock, 1000);
+    updateClock();
+  </script>
+</body>
+</html>
